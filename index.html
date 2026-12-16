@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Unbalanced Card Game</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Pick a Hero, build a deck and play free in your browser.">
+<link rel="icon" id="fav" type="image/png" href="img/icon-charge.png">
+<link rel="apple-touch-icon" href="img/icon-touch.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KUNOLEO">
+<meta property="og:title" content="Unbalanced Card Game"><meta property="og:description" content="If everything is unbalanced, nothing is unbalanced. Pick a Hero, build a deck and play free in your browser.">
+<meta property="og:url" content="https://kunoleo.github.io/Unbalanced-Card-Game/"><meta property="og:image" content="https://kunoleo.github.io/Unbalanced-Card-Game/img/share.jpg?v=2">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Heroes of Unbalanced Card Game behind the logo">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kunoleo.github.io/Unbalanced-Card-Game/img/share.jpg?v=2">
+<meta name="theme-color" content="#e43ce0">
+<link rel="stylesheet" href="site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <a class="brand" href="#home" aria-label="Unbalanced Card Game, home"><img src="img/logo.webp" alt="Unbalanced Card Game" width="720" height="152"></a>
+  <nav id="nav" aria-label="Main">
+    <a href="#home">Home</a><a href="#heroes">Heroes</a><a href="#cards">Cards</a><a href="#packs">Packs</a><a href="#maker">Card Maker</a><a href="#rules">How to play</a><a href="#modes">Modes</a><a href="#creators">Creators</a>
+  </nav>
+  <a class="btn play" href="#play">Play</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="view" id="v-home">
+  <div class="kv"><div class="stage" id="strips" aria-label="Heroes"></div><div class="dots" id="dots"></div>
+  <div class="plate">
+    <div class="plate-in">
+      <img src="img/logo.webp" alt="Unbalanced Card Game" width="720" height="152">
+      <p class="slogan">If everything is unbalanced, nothing is unbalanced.</p>
+      <p>Pick a Hero, build a deck of 30 and take down the other Hero.</p>
+      <div class="row"><a class="btn big" href="#play">Play game</a><a class="btn big dark" href="#heroes">Meet the Heroes</a></div>
+    </div>
+    <a class="now" id="now" href="#heroes"></a>
+  </div></div>
+
+  <div class="band">
+    <h1 class="out">This week in Unbalanced</h1>
+    <div class="two" id="week"></div>
+  </div>
+
+  <div class="band slab yellow">
+    <div class="split">
+      <div><h2>Your hand is your wallet</h2>
+        <p>There is no mana here. To play Maid Hayami you need 7 charge, and the only way to get it is to spend other cards from your hand. Spent cards go back into your deck, so nothing is gone for good, but you do have to choose what you can live without this round.</p>
+        <a class="btn dark" href="#rules">Learn the rules</a></div>
+      <div class="fan" id="payfan" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div class="band">
+    <h2 class="out">Three classes, one rule</h2>
+    <p class="lead">Your Hero decides your class. A deck can hold cards from that class plus any Neutral cards, never two classes at once.</p>
+    <div class="classes" id="classes"></div>
+  </div>
+
+  <div class="band slab magenta">
+    <div class="split rev">
+      <div class="packs3" aria-hidden="true"><img src="img/pk-t.webp" alt="" loading="lazy"><img src="img/pk-c.webp" alt="" loading="lazy"><img src="img/pk-s.webp" alt="" loading="lazy"></div>
+      <div><h2>Rip a pack, right here</h2>
+        <p>Ten cards, the same odds as the in-game Shop, and no coins needed. Nothing you pull on this page is saved. It's just fun to open them.</p>
+        <a class="btn dark" href="#packs">Open a pack</a></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="split">
+      <div><h2 class="out">Put yourself on a card</h2>
+        <p>Upload your own character, pick a class, spend your points and choose an ability. Custom cards are playable in the game in every mode except Ranked and Online, and you can try the Card Maker right here on the site.</p>
+        <a class="btn" href="#maker">Make a card</a></div>
+      <div class="mk3" aria-hidden="true"><canvas id="mks1" width="696" height="991"></canvas><canvas id="mks0" width="696" height="991"></canvas><canvas id="mks2" width="696" height="991"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-heroes" hidden>
+  <div class="showcase" id="show">
+    <div class="sc-bg"></div><div class="sc-rays"></div><div class="sc-slab"></div>
+    <img class="sc-art" alt="">
+    <div class="sc-info" aria-live="polite"></div>
+    <div class="sc-pick"><div class="seg" id="hseg"><button data-g="hero" aria-pressed="true">Heroes</button><button data-g="boss" aria-pressed="false">Bosses</button></div><div class="faces" id="faces"></div></div>
+    <button class="arr l" id="hprev" aria-label="Previous"></button><button class="arr r" id="hnext" aria-label="Next"></button>
+  </div>
+  <div class="band" id="hkit"></div>
+</section>
+
+<section class="view" id="v-cards" hidden>
+  <div class="band head"><h1 class="out">Cards</h1><p class="lead">Every card in the game. Tap one to pick it up and tilt it around. Six-star cards are foil.</p>
+    <div class="filters">
+      <div class="seg" id="ff" aria-label="Class"></div>
+      <div class="chips" id="ft" aria-label="Card type"></div>
+      <div class="frow"><input id="fq" type="search" placeholder="Search name or ability" aria-label="Search cards"><select id="fs" aria-label="Rarity"><option value="0">Any rarity</option><option value="6">6 stars</option><option value="5">5 stars</option><option value="4">4 stars</option></select><select id="fo" aria-label="Sort by"><option value="d">Class order</option><option value="s">Rarest first</option><option value="c">Cost, low to high</option><option value="C">Cost, high to low</option><option value="a">Attack</option><option value="h">Health</option><option value="n">Name</option></select></div>
+      <div id="fcount" role="status"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="view" id="v-packs" hidden>
+  <div class="band head packsv">
+    <h1 class="out">Open a pack</h1>
+    <p class="lead" id="pklead">Pick a class. Its cards are three times as likely, and the last card is always the best shot at a rare one. Pulls here are for fun and aren't saved to your game.</p>
+    <div id="pkstage"></div>
+    <div class="tally" id="tally" role="status"></div>
+    <div class="odds" id="odds"></div>
+  </div>
+</section>
+
+<section class="view" id="v-rules" hidden>
+  <div class="band head"><h1 class="out">How to play</h1>
+    <p class="lead">Defeat the enemy Hero and you win. Lose yours and you don't. Everything else is about how you pay for it.</p>
+    <nav class="jump" aria-label="Rules sections"><button data-j="r-round">The round</button><button data-j="r-pay">Paying</button><button data-j="r-board">The board</button><button data-j="r-types">Card types</button><button data-j="r-status">Status effects</button><button data-j="r-deck">Deck building</button></nav>
+  </div>
+
+  <div class="band slab yellow" id="r-round"><h2>A round, start to finish</h2>
+    <p>A coin flip decides who attacks first. Both players start with 6 cards in hand.</p>
+    <ol class="steps">
+      <li class="p"><b>Attacker prepares</b>Play as many cards from your hand as you can pay for.</li>
+      <li class="p"><b>Defender prepares</b>You've seen what's coming. Answer it with as many cards as you can pay for.</li>
+      <li class="f"><b>Attacker fights</b>Your Hero and Characters attack. Supports heal instead.</li>
+      <li class="f"><b>Defender fights</b>Whatever is still standing hits back.</li>
+      <li class="e"><b>Round ends</b>Bleed deals its damage, both players draw back up to 6, and the roles swap.</li>
+    </ol>
+  </div>
+
+  <div class="band" id="r-pay"><h2 class="out">Paying with charge</h2>
+    <p class="lead">The number beside a card's name is its cost. The green orbs on the other side are what it's worth as charge. Try it: tap cards in this hand until you can afford the one on the left.</p>
+    <div class="pay"><div class="pay-t"><button id="ptar" class="cbtn" aria-label=""></button></div>
+      <div><div class="meter" id="pmeter"></div><div class="phand" id="phand"></div>
+      <div class="row"><button class="btn" id="pgo" disabled>Play the card</button><button class="btn dark" id="pnew">Deal a new hand</button></div>
+      <p id="pmsg" role="status"></p></div></div>
+    <ul class="facts"><li><b>You can play several cards in the same turn</b>, as long as you have the charge to pay for each one.</li><li>You can overpay. The extra charge is lost.</li><li>A card can't help pay for itself.</li><li>Cards you spend go back into your deck, not the graveyard.</li><li>You can spend an Artifact as charge too, but you lose its effect.</li></ul>
+  </div>
+
+  <div class="band slab ink" id="r-board"><h2>Your side of the board</h2>
+    <div class="scroll"><div class="board" id="board"></div></div>
+    <div class="zones"><p><b>Field</b>Five slots for Characters, Wardens and Supports.</p><p><b>Actions</b>Up to 2 each round. They take effect right away and stay put until your next Prepare phase.</p><p><b>Traps</b>Up to 2 each round, placed face-down.</p><p><b>Hero and Artifacts</b>Your Hero stands in the centre with an Artifact on each side.</p><p><b>Graveyard</b>Defeated cards end up here. Some effects bring them back.</p><p><b>Deck</b>30 cards. Spent charge is returned here.</p></div>
+  </div>
+
+  <div class="band" id="r-types"><h2 class="out">Card types</h2><div class="types" id="types"></div></div>
+
+  <div class="band slab yellow" id="r-status"><h2>Status effects</h2>
+    <p>A card can only have one at a time. A new effect replaces the old one, and the same effect stacks up to 3 times.</p>
+    <div class="stat3">
+      <div><img src="img/bleed.webp" alt=""><h3>Bleed</h3><p>Takes damage equal to its stacks at the end of combat.</p></div>
+      <div><img src="img/sick.webp" alt=""><h3>Sick</h3><p>Loses attack equal to its stacks.</p></div>
+      <div><img src="img/sleep.webp" alt=""><h3>Sleep</h3><p>Can't attack. It wakes up when anyone attacks it, even you.</p></div>
+    </div>
+    <p>Some Supports and card effects cure a status. A Support's heal can never go above full health, but effects that add health, like Head Pats or Calm, can.</p>
+  </div>
+
+  <div class="band" id="r-deck"><h2 class="out">Building a deck</h2>
+    <div class="deck"><p><b>30</b>cards in a deck</p><p><b>3</b>copies of one card at most</p><p><b>2</b>six-star cards at most</p><p><b>9</b>five-star cards at most</p></div>
+    <ul class="facts"><li>Use cards from your Hero's class plus any Neutral cards.</li><li>Your Hero, its 2 Artifacts and any starting cards from its ability come free and don't count toward the 30.</li><li>Me &amp; My Shadows only works in a Kunoleo deck, and Hexagon Cluster only in an Azzy deck.</li></ul>
+    <div class="row"><a class="btn" href="#cards">Browse the cards</a><a class="btn dark" href="#heroes">Pick a Hero</a></div>
+  </div>
+</section>
+
+<section class="view" id="v-modes" hidden>
+  <div class="band head"><h1 class="out">Game modes</h1><p class="lead">Runs in your browser, against the computer or against a friend.</p><div id="mlist"></div></div>
+  <div class="band slab ink"><h2>Boss Fights</h2><p>The boss changes every week. Bosses play by their own rules, with decks you can't build yourself.</p><div class="bosses" id="bosses"></div></div>
+  <div class="band"><h2 class="out">Rule Twist</h2><p class="lead">A normal match against the computer with one rule bent. A new twist starts every Monday.</p><ol class="twists" id="twists"></ol></div>
+</section>
+
+<section class="view" id="v-maker" hidden>
+  <div class="band head"><h1 class="out">Card Maker</h1><p class="lead">The same maker as in the game. Design a card with your own character and save it as a picture.</p>
+    <div class="mk" id="maker">
+      <div class="mkpv" id="mkpv"><canvas id="mkcv" width="696" height="991" role="img" aria-label="Live preview of your card"></canvas>
+        <p id="mkfull" hidden>6-star cards get the full-art frame.</p>
+        <label for="mksz">Size<input id="mksz" type="range" min="40" max="260"></label><label for="mkx">Left / right<input id="mkx" type="range" min="-200" max="896"></label><label for="mky">Up / down<input id="mky" type="range" min="300" max="1500"></label></div>
+      <div class="mkside">
+        <section><h2>Character</h2><div class="row" id="mkup"><label class="btn" for="mkf">Upload character</label><input class="vh" id="mkf" type="file" accept="image/*"><label class="btn dark" for="mkbf">Upload background</label><input class="vh" id="mkbf" type="file" accept="image/*"></div><p>A PNG with a transparent background works best. Drag it around on the card, or use the sliders. Your pictures stay on your device.</p><div class="chips" id="mkbg"></div></section>
+        <section><h2>Name, class and type</h2><input id="mkn" type="text" maxlength="20" placeholder="Card name" aria-label="Card name" autocomplete="off"><div class="chips" id="mkcls"></div><div class="chips" id="mkt"></div></section>
+        <section><h2>Stats</h2><label class="mkc" for="mkcost"><span>Charge cost: <b id="mkcostv">8</b>. A higher cost gives you more points to spend.</span><input id="mkcost" type="range" min="1" max="20"></label><div id="mkmeter" aria-live="polite"></div><div id="mkstats"></div></section>
+        <section><h2>Ability</h2><div class="chips" id="mkcat"></div><div class="mkab" id="mkab" tabindex="-1"></div><label class="mkc" for="mkan">Rename the ability (optional)</label><input id="mkan" type="text" maxlength="24" autocomplete="off"></section>
+        <div class="row"><button class="btn big" id="mkgo" type="button">Finish card</button><button class="btn dark" id="mknew" type="button">Start over</button></div><p id="mkmsg" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <div class="band slab yellow"><h2>Playing with your own cards</h2><ul class="mkr"><li>Open the Card Maker from the Workshop in the game. Cards made there go straight into your deck builder and Gallery, with 3 copies each.</li><li>They work in Standard, Boss Fights, Rule Twist and Hot Seat. Ranked and Online are for the official cards only.</li><li>You start with 1 card slot and unlock more at levels 5, 12, 20 and 30.</li><li>A card made on this page is a picture to keep and share. To play with it, build it again in the game.</li></ul><a class="btn dark" href="#play">Play game</a></div>
+</section>
+
+<section class="view" id="v-play" hidden>
+  <div class="band head"><h1 class="out">Where do you want to play?</h1>
+    <p class="lead">You can play Unbalanced on both of these sites. Pick the one you like best.</p>
+    <div class="plats">
+      <a class="plat gj" href="https://gamejolt.com/games/UnbalancedTCG/848550"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.353 0v2.824H4.94v2.823H3.53v2.824H2.118v2.823H.706v2.824h8.47v2.823H7.765v2.824H6.353v2.823h1.412v-1.412h1.411v-1.411h1.412v-1.412H12V16.94h1.412v-1.41h1.412v-1.411h1.411v-1.412h1.412v-1.412h1.412V9.882h1.412V8.471h1.411V7.059h-4.235V5.647h1.412V4.235h1.412V2.824h1.411V1.412h1.412V0zm0 22.588H4.94V24h1.412zM7.765 2.824h9.882v1.411h-1.412v1.412h-1.411V7.06h-1.412v1.41H12v1.411h1.412v1.412H12V9.882h-1.412v1.412H9.176V9.882H7.765v1.412H6.353V9.882H4.94V8.471h1.412V5.647h1.412zM6.353 8.47v1.411h1.412v-1.41zm2.823 1.411h1.412v-1.41H9.176zm5.648 0h1.411v1.412h-1.411Z"/></svg><b>Game Jolt</b><em>Play on Game Jolt</em></span></a>
+      <a class="plat it" href="https://kunoleo.itch.io/unbalanced-card-game"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.13 1.338C2.08 1.96.02 4.328 0 4.95v1.03c0 1.303 1.22 2.45 2.325 2.45 1.33 0 2.436-1.102 2.436-2.41 0 1.308 1.07 2.41 2.4 2.41 1.328 0 2.362-1.102 2.362-2.41 0 1.308 1.137 2.41 2.466 2.41h.024c1.33 0 2.466-1.102 2.466-2.41 0 1.308 1.034 2.41 2.363 2.41 1.33 0 2.4-1.102 2.4-2.41 0 1.308 1.106 2.41 2.435 2.41C22.78 8.43 24 7.282 24 5.98V4.95c-.02-.62-2.082-2.99-3.13-3.612-3.253-.114-5.508-.134-8.87-.133-3.362 0-7.945.053-8.87.133zm6.376 6.477a2.74 2.74 0 0 1-.468.602c-.5.49-1.19.795-1.947.795a2.786 2.786 0 0 1-1.95-.795c-.182-.178-.32-.37-.446-.59-.127.222-.303.412-.486.59a2.788 2.788 0 0 1-1.95.795c-.092 0-.187-.025-.264-.052-.107 1.113-.152 2.176-.168 2.95v.005l-.006 1.167c.02 2.334-.23 7.564 1.03 8.85 1.952.454 5.545.662 9.15.663 3.605 0 7.198-.21 9.15-.664 1.26-1.284 1.01-6.514 1.03-8.848l-.006-1.167v-.004c-.016-.775-.06-1.838-.168-2.95-.077.026-.172.052-.263.052a2.788 2.788 0 0 1-1.95-.795c-.184-.178-.36-.368-.486-.59-.127.22-.265.412-.447.59a2.786 2.786 0 0 1-1.95.794c-.76 0-1.446-.303-1.948-.793a2.74 2.74 0 0 1-.468-.602 2.738 2.738 0 0 1-.463.602 2.787 2.787 0 0 1-1.95.794h-.16a2.787 2.787 0 0 1-1.95-.793 2.738 2.738 0 0 1-.464-.602zm-2.004 2.59v.002c.795.002 1.5 0 2.373.953.687-.072 1.406-.108 2.125-.107.72 0 1.438.035 2.125.107.873-.953 1.578-.95 2.372-.953.376 0 1.876 0 2.92 2.934l1.123 4.028c.832 2.995-.266 3.068-1.636 3.07-2.03-.075-3.156-1.55-3.156-3.025-1.124.184-2.436.276-3.748.277-1.312 0-2.624-.093-3.748-.277 0 1.475-1.125 2.95-3.156 3.026-1.37-.004-2.468-.077-1.636-3.072l1.122-4.027c1.045-2.934 2.545-2.934 2.92-2.934zM12 12.714c-.002.002-2.14 1.964-2.523 2.662l1.4-.056v1.22c0 .056.56.033 1.123.007.562.026 1.124.05 1.124-.008v-1.22l1.4.055C14.138 14.677 12 12.713 12 12.713z"/></svg><b>itch.io</b><em>Play on itch.io</em></span></a>
+    </div>
+    <div class="save"><h2>Each version has its own save file</h2>
+      <ul><li>Your coins, cards, decks and progress on Game Jolt don't carry over to itch.io, or the other way around. Pick one and stick with it.</li><li>Your save is stored in the browser you play in, so another browser or device starts fresh.</li><li>Clearing your browser's site data deletes your save.</li></ul></div>
+  </div>
+</section>
+
+<section class="view" id="v-creators" hidden>
+  <div class="band head"><h1 class="out">Creators</h1><p class="lead">A lot of the faces in Unbalanced belong to other people. Here's who they are.</p>
+  <h2 class="out">Artists</h2><p class="lead">These artists made the art on the cards below, some of it drawn and some of it in 3D. It usually comes from their own projects, or shows their own original characters. Go say hi.</p><div id="crlist"></div></div>
+  <div class="band slab ink"><h2>Resonite players</h2><p>The characters on these cards are real players from the game Resonite.</p><div class="reso" id="reso"></div><p>Chopmember is a Resonite player too, but the slime minions in that boss deck were made by KUNOLEO.</p></div>
+  <div class="band"><p class="legal">The Unbalanced name, rules and original characters belong to KUNOLEO. Other characters, names and artwork that appear on cards belong to their respective owners and creators. They are used here as a fan project, with no claim of ownership, and this game is not affiliated with or endorsed by them.</p></div>
+</section>
+</main>
+
+<footer><div class="band">
+  <img class="kl" src="img/kunoleo.webp" alt="KUNOLEO" loading="lazy">
+  <div class="flinks"><div><b>Game</b><a href="#heroes">Heroes</a><a href="#cards">Cards</a><a href="#packs">Packs</a><a href="#maker">Card Maker</a></div><div><b>Learn</b><a href="#rules">How to play</a><a href="#modes">Modes</a><a href="#creators">Creators</a></div><div><b>KUNOLEO</b><a href="https://www.youtube.com/@KUNOLEOofficial">YouTube</a><a href="https://gamejolt.com/games/UnbalancedTCG/848550">Game Jolt</a><a href="https://kunoleo.itch.io/unbalanced-card-game">itch.io</a></div></div>
+  <p class="slogan">If everything is unbalanced, nothing is unbalanced.</p><p>© Unbalanced Card Game, KUNOLEO. All rights reserved.</p>
+</div></footer>
+
+<div id="wipe" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></div>
+<dialog id="dlg" aria-label="Card details"></dialog>
+<dialog id="mkdone" aria-label="Your finished card"></dialog>
+<script src="cards.js"></script><script src="maker.js"></script><script src="app.js"></script>
+</body></html>
