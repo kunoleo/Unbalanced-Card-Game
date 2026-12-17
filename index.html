@@ -91,7 +91,7 @@
     <div class="filters">
       <div class="seg" id="ff" aria-label="Class"></div>
       <div class="chips" id="ft" aria-label="Card type"></div>
-      <div class="frow"><input id="fq" type="search" placeholder="Search name or ability" aria-label="Search cards"><select id="fs" aria-label="Rarity"><option value="0">Any rarity</option><option value="6">6 stars</option><option value="5">5 stars</option><option value="4">4 stars</option></select><select id="fo" aria-label="Sort by"><option value="d">Class order</option><option value="s">Rarest first</option><option value="c">Cost, low to high</option><option value="C">Cost, high to low</option><option value="a">Attack</option><option value="h">Health</option><option value="n">Name</option></select></div>
+      <div class="frow"><input id="fq" type="search" placeholder="Search name or ability" aria-label="Search cards" autocomplete="off"><select id="fs" aria-label="Rarity" autocomplete="off"><option value="0">Any rarity</option><option value="6">6 stars</option><option value="5">5 stars</option><option value="4">4 stars</option></select><select id="fo" aria-label="Sort by" autocomplete="off"><option value="d">Class order</option><option value="s">Rarest first</option><option value="c">Cost, low to high</option><option value="C">Cost, high to low</option><option value="a">Attack</option><option value="h">Health</option><option value="n">Name</option></select></div>
       <div id="fcount" role="status"></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -169,11 +169,11 @@
     <div class="mk" id="maker">
       <div class="mkpv" id="mkpv"><canvas id="mkcv" width="696" height="991" role="img" aria-label="Live preview of your card"></canvas>
         <p id="mkfull" hidden>6-star cards get the full-art frame.</p>
-        <label for="mksz">Size<input id="mksz" type="range" min="40" max="260"></label><label for="mkx">Left / right<input id="mkx" type="range" min="-200" max="896"></label><label for="mky">Up / down<input id="mky" type="range" min="300" max="1500"></label></div>
+        <label for="mksz">Size<input id="mksz" type="range" min="40" max="260" autocomplete="off"></label><label for="mkx">Left / right<input id="mkx" type="range" min="-200" max="896" autocomplete="off"></label><label for="mky">Up / down<input id="mky" type="range" min="300" max="1500" autocomplete="off"></label></div>
       <div class="mkside">
         <section><h2>Character</h2><div class="row" id="mkup"><label class="btn" for="mkf">Upload character</label><input class="vh" id="mkf" type="file" accept="image/*"><label class="btn dark" for="mkbf">Upload background</label><input class="vh" id="mkbf" type="file" accept="image/*"></div><p>A PNG with a transparent background works best. Drag it around on the card, or use the sliders. Your pictures stay on your device.</p><div class="chips" id="mkbg"></div></section>
         <section><h2>Name, class and type</h2><input id="mkn" type="text" maxlength="20" placeholder="Card name" aria-label="Card name" autocomplete="off"><div class="chips" id="mkcls"></div><div class="chips" id="mkt"></div></section>
-        <section><h2>Stats</h2><label class="mkc" for="mkcost"><span>Charge cost: <b id="mkcostv">8</b>. A higher cost gives you more points to spend.</span><input id="mkcost" type="range" min="1" max="20"></label><div id="mkmeter" aria-live="polite"></div><div id="mkstats"></div></section>
+        <section><h2>Stats</h2><label class="mkc" for="mkcost"><span>Charge cost: <b id="mkcostv">8</b>. A higher cost gives you more points to spend.</span><input id="mkcost" type="range" min="1" max="20" autocomplete="off"></label><div id="mkmeter" aria-live="polite"></div><div id="mkstats"></div></section>
         <section><h2>Ability</h2><div class="chips" id="mkcat"></div><div class="mkab" id="mkab" tabindex="-1"></div><label class="mkc" for="mkan">Rename the ability (optional)</label><input id="mkan" type="text" maxlength="24" autocomplete="off"></section>
         <div class="row"><button class="btn big" id="mkgo" type="button">Finish card</button><button class="btn dark" id="mknew" type="button">Start over</button></div><p id="mkmsg" role="status"></p>
       </div>
